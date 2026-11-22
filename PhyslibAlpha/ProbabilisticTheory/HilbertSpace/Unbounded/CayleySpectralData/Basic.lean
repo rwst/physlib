@@ -253,7 +253,7 @@ lemma cfcSpectralMeasure_ambient_reconstruction
         id x y = ⟪y, U x⟫_ℂ := by
   unfold QuantumMechanics.WOTSpectralMeasure.complexWeakIntegral
   rw [QuantumMechanics.WOTSpectralMeasure.scalarMeasure_map]
-  rw [(MeasurableEmbedding.subtype_coe (spectrum.isClosed
+  rw [(MeasurableEmbedding.subtype_coe (spectrum.isClosed ℂ
       U).measurableSet).integral_map_vectorMeasure]
   change (cfcSpectralMeasure U hU).complexWeakIntegral
       (fun z : spectrum ℂ U => (z.1 : ℂ)) x y = ⟪y, U x⟫_ℂ
@@ -339,7 +339,7 @@ lemma cayleyBoundedSpectralMeasure_reconstruction
         id x y = _
   unfold QuantumMechanics.WOTSpectralMeasure.complexWeakIntegral
   rw [QuantumMechanics.WOTSpectralMeasure.scalarMeasure_map]
-  rw [(MeasurableEmbedding.subtype_coe (spectrum.isClosed
+  rw [(MeasurableEmbedding.subtype_coe (spectrum.isClosed ℂ
       U).measurableSet).integral_map_vectorMeasure]
   change (cfcSpectralMeasure U hU).complexWeakIntegral
       (fun z : spectrum ℂ U => (z.1 : ℂ)) x y = ⟪y, U x⟫_ℂ

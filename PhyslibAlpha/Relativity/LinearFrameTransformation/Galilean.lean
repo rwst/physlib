@@ -173,6 +173,16 @@ lemma galileanBoost_mul_ofIsometry_apply (v : Space d) (Q : Matrix.orthogonalGro
   · simp
   · simp [isometryOfOrthogonal_apply]
 
+/-- A Galilean transformation without a boost is a rotation or reflection of space followed by a
+translation of time and space. -/
+lemma galileanGroup_smul_eq_ofIsometry_add_of_velocity_eq_zero {g : GalileanGroup d}
+    (hg : g.velocity = 0) (p : TimeAndSpace d) :
+    g • p = ofIsometry (isometryOfOrthogonal g.rotation) p +
+      (g.timeTranslation, Space.basis.repr.symm g.spaceTranslation) := by
+  refine Prod.ext rfl ?_
+  ext i
+  simp [hg, isometryOfOrthogonal_apply]
+
 /-- The products of rotations and Galilean boosts are the transformations of determinant one
 which preserve time and the distances between simultaneous events. -/
 lemma mem_properGalileanSubgroup_iff :

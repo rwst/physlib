@@ -78,6 +78,16 @@ The Lorentz part is orthochronous exactly if the two frames
 have the same orientation of time, and proper exactly if their axes have the same
 orientation in spacetime. [16]
 
+The changes of coordinates between inertial frames with the same origin and the
+same orientation of time and of spacetime are the elements of the Lorentz
+kinematical group. [17]
+
+A Galilean transformation without a boost, which consists of a rotation or
+reflection of space and of translations of time and space, acts on spacetime as a
+Poincaré transformation. [18] An inertial orthonormal frame of classical mechanics
+assigns the same coordinates to all events as some inertial frame of special
+relativity exactly if it is at rest relative to the standard frame. [19]
+
 ## Lean References
 
 1. PhyslibAlpha/Relativity/Poincare/Basic.lean — `PoincareGroup`,
@@ -113,6 +123,12 @@ orientation in spacetime. [16]
     `transform`, `transform_one`, `transform_transform`
 16. PhyslibAlpha/SpaceAndTime/SpaceTime/InertialFrame/Poincare.lean —
     `isOrthochronous_lorentzChange_iff`, `isProper_lorentzChange_iff`
+17. PhyslibAlpha/Relativity/KinematicalGroup/InertialFrame.lean —
+    `mem_lorentz_iff_exists_coordChange`, `coe_lorentz_eq_setOf_coordChange`
+18. PhyslibAlpha/Relativity/Poincare/Galilean.lean —
+    `exists_smul_eq_galileanGroup_smul_of_velocity_eq_zero`
+19. PhyslibAlpha/SpaceAndTime/SpaceTime/InertialFrame/ReferenceFrame.lean —
+    `exists_eventCoord_eq_iff_velocity_eq_zero`
 
 ## References
 

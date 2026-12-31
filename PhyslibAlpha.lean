@@ -1018,6 +1018,7 @@ public import PhyslibAlpha.Relativity.General.Schwarzschild.IncompressibleSphere
 public import PhyslibAlpha.Relativity.IsLorentzDeriv
 public import PhyslibAlpha.Relativity.KinematicalGroup.Basic
 public import PhyslibAlpha.Relativity.KinematicalGroup.Classification
+public import PhyslibAlpha.Relativity.KinematicalGroup.InertialFrame
 public import PhyslibAlpha.Relativity.KinematicalGroup.IntervalSubgroup
 public import PhyslibAlpha.Relativity.KinematicalGroup.InvariantInterval
 public import PhyslibAlpha.Relativity.KinematicalGroup.ReferenceFrame
@@ -1044,6 +1045,7 @@ public import PhyslibAlpha.Relativity.Poincare.Basic
 public import PhyslibAlpha.Relativity.Poincare.Causality
 public import PhyslibAlpha.Relativity.Poincare.Distributions
 public import PhyslibAlpha.Relativity.Poincare.Fields
+public import PhyslibAlpha.Relativity.Poincare.Galilean
 public import PhyslibAlpha.Relativity.SL2C.AxisRotations
 public import PhyslibAlpha.Relativity.SL2C.Basic
 public import PhyslibAlpha.Relativity.Special.ChargedParticle.BoostedMomentum
@@ -1084,6 +1086,7 @@ public import PhyslibAlpha.SpaceAndTime.SpaceTime.Derivatives
 public import PhyslibAlpha.SpaceAndTime.SpaceTime.Fields
 public import PhyslibAlpha.SpaceAndTime.SpaceTime.InertialFrame.Basic
 public import PhyslibAlpha.SpaceAndTime.SpaceTime.InertialFrame.Poincare
+public import PhyslibAlpha.SpaceAndTime.SpaceTime.InertialFrame.ReferenceFrame
 public import PhyslibAlpha.SpaceAndTime.SpaceTime.MinkowskiDalembertian
 public import PhyslibAlpha.SpaceAndTime.SpaceTime.SpaceTimeAlgebra.Basic
 public import PhyslibAlpha.SpaceAndTime.SpaceTime.SpaceTimeAlgebra.Jacobi

@@ -10,7 +10,7 @@ public import PhyslibAlpha.SpaceAndTime.ReferenceFrame.Galilean
 
 /-!
 
-# The kinematical group of Physlib's inertial frames
+# The kinematical group of the inertial frames of classical mechanics
 
 The transformations between inertial orthonormal reference frames with a common origin of time and
 space and axes of the same handedness are the elements of `KinematicalGroup.galilean`.
@@ -28,6 +28,10 @@ Lorentz boosts mix time and space, and do not relate two frames of this kind.
 
 These conditions on the frames are needed because a kinematical group consists of linear
 transformations, and contains no changes of units and no reflections.
+
+For the inertial frames of special relativity, `SpaceTime.InertialFrame`, with a common origin and
+the same orientation of time and of spacetime, the corresponding result is
+`KinematicalGroup.coe_lorentz_eq_setOf_coordChange`.
 
 ## ii. Key results
 

@@ -82,9 +82,9 @@ The changes of coordinates between inertial frames with the same origin and the
 same orientation of time and of spacetime are the elements of the Lorentz
 kinematical group. [17]
 
-A Galilean transformation without a boost, which consists of a rotation or
+A Galilean transformation {2} without a boost, which consists of a rotation or
 reflection of space and of translations of time and space, acts on spacetime as a
-Poincaré transformation. [18] An inertial orthonormal frame of classical mechanics
+Poincaré transformation. [18] An inertial orthonormal frame of classical mechanics {3}
 assigns the same coordinates to all events as some inertial frame of special
 relativity exactly if it is at rest relative to the standard frame. [19]
 
@@ -128,8 +128,10 @@ relativity exactly if it is at rest relative to the standard frame. [19]
 18. PhyslibAlpha/Relativity/Poincare/Galilean.lean —
     `exists_smul_eq_galileanGroup_smul_of_velocity_eq_zero`
 19. PhyslibAlpha/SpaceAndTime/SpaceTime/InertialFrame/ReferenceFrame.lean —
-    `exists_eventCoord_eq_iff_velocity_eq_zero`
+    `interval_eventCoord_sub_eventCoord`, `exists_eventCoord_eq_iff_velocity_eq_zero`
 
 ## References
 
 1. Physlib/Relativity/LorentzGroup/API-map.md — Lorentz group API map.
+2. Physlib/SpaceAndTime/GalileanGroup/API-map.md — Galilean group API map.
+3. Physlib/SpaceAndTime/ReferenceFrame/API-map.md — Reference frame API map.

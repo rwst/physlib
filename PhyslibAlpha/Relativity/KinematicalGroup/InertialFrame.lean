@@ -17,11 +17,14 @@ same orientation of time and of spacetime are the elements of `KinematicalGroup.
 
 ## i. Overview
 
-A `KinematicalGroup` describes inertial frames only through the transformations between them.
-`SpaceTime.InertialFrame` describes the inertial frames of special relativity themselves. This
-module shows that the transformations between these frames form the Lorentz example of a kinematical
-group. For the frames of classical mechanics, which share one absolute time, the corresponding
-result is `KinematicalGroup.coe_galilean_eq_setOf_coordChange`.
+The principle of relativity and the isotropy of space restrict the possible transformations between
+inertial frames. A `KinematicalGroup` is a group of linear transformations which satisfies these
+conditions, and it does not mention the frames themselves. The Lorentz group is one example. This
+module shows that it consists of the transformations between actual frames, the inertial frames of
+special relativity described by `SpaceTime.InertialFrame`.
+
+For the frames of classical mechanics, which share one absolute time, the corresponding result is
+`KinematicalGroup.coe_galilean_eq_setOf_coordChange`.
 
 A kinematical group consists of linear transformations and contains no reflections of time or
 space. The frames must therefore have a common origin and the same orientation of time and of

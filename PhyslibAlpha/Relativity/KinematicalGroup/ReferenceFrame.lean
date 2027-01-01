@@ -29,8 +29,7 @@ Lorentz boosts mix time and space, and do not relate two frames of this kind.
 These conditions on the frames are needed because a kinematical group consists of linear
 transformations, and contains no changes of units and no reflections.
 
-For the inertial frames of special relativity, `SpaceTime.InertialFrame`, with a common origin and
-the same orientation of time and of spacetime, the corresponding result is
+The corresponding result for the inertial frames of special relativity is
 `KinematicalGroup.coe_lorentz_eq_setOf_coordChange`.
 
 ## ii. Key results

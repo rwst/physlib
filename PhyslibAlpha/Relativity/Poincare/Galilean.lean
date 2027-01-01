@@ -59,7 +59,7 @@ lemma exists_smul_eq_galileanGroup_smul_of_velocity_eq_zero {g : GalileanGroup d
     (PreservesInterval.ofIsometry (K := 1 / c.val ^ 2) (isometryOfOrthogonal g.rotation)))
   refine ⟨⟨(toTimeAndSpace c).symm
     (g.timeTranslation, Space.basis.repr.symm g.spaceTranslation), ⟨_, h⟩⟩, fun x => ?_⟩
-  rw [galileanGroup_smul_eq_ofIsometry_add_of_velocity_eq_zero hg, smul_def, map_add,
+  rw [GalileanGroup.smul_eq_ofIsometry_add_of_velocity_eq_zero hg, smul_def, map_add,
     ContinuousLinearEquiv.apply_symm_apply, ← (toSpaceTime_eq_smul_iff ⟨_, h⟩).2 rfl x,
     toTimeAndSpace_toSpaceTime]
 

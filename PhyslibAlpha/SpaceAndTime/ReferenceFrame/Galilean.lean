@@ -49,6 +49,7 @@ coordinates from a given inertial orthonormal frame to some inertial orthonormal
 - C. Identity, inverse and composition
 - D. Common origin and handedness
 - E. Every Galilean transformation is a change of coordinates
+- F. Elapsed time and the standard frame
 
 ## iv. References
 
@@ -332,5 +333,27 @@ lemma exists_coordChange_eq_smul (h : F.IsInertial) (ho : F.Orthonormal) (g : Ga
     ∃ F' : ReferenceFrame d, F'.IsInertial ∧ F'.Orthonormal ∧ ∀ p, F.coordChange F' p = g • p := by
   obtain ⟨F', h', ho', rfl⟩ := exists_galileanChange_eq h ho g
   exact ⟨F', h', ho', coordChange_eq_galileanChange_smul h ho h' ho'⟩
+
+/-!
+
+## F. Elapsed time and the standard frame
+
+-/
+
+/-- The time which elapses between two instants is the difference of their time coordinates. -/
+lemma timeEquiv_vsub_timeEquiv (s t : ℝ) : F.timeEquiv s -ᵥ F.timeEquiv t = s - t := by
+  simp [timeEquiv]
+
+/-- The standard frame of classical mechanics has velocity zero. -/
+lemma standard_velocity : (standard_isInertial (d := d)).velocity = 0 := by
+  simpa [standard, Time.vsub_eq_val] using
+    ((standard_isInertial (d := d)).origin_vsub_eq 0 1).symm
+
+/-- The change of coordinates from the standard frame of classical mechanics to a frame assigns to
+the time and position of an event its coordinates in this frame. -/
+lemma standard_coordChange : (standard d).coordChange F = F.eventCoord := by
+  ext1 p
+  rw [coordChange, standard_eventCoord]
+  rfl
 
 end ClassicalMechanics.ReferenceFrame

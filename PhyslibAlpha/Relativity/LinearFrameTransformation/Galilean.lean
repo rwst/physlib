@@ -23,6 +23,9 @@ space. This module studies the group of those which contain no reflection of spa
 of the products of rotations and Galilean boosts. A second description of this group uses the
 quantities which it preserves.
 
+A Galilean transformation without a boost may also contain a reflection of space and translations of
+time and space. It is a linear transformation of space followed by these translations.
+
 ## ii. Key results
 
 - `LinearFrameTransformation.IsGalilean` : The transformations preserving time and the distances
@@ -32,12 +35,15 @@ quantities which it preserves.
   Galilean boosts.
 - `LinearFrameTransformation.mem_properGalileanSubgroup_iff` : The two descriptions of this
   group agree.
+- `GalileanGroup.smul_eq_ofIsometry_add_of_velocity_eq_zero` : A Galilean transformation without a
+  boost is a rotation or reflection of space followed by a translation of time and space.
 
 ## iii. Table of contents
 
 - A. Transformations preserving time and simultaneous distances
 - B. Galilean boosts
 - C. The group of the products of rotations and Galilean boosts
+- D. Galilean transformations without a boost
 
 ## iv. References
 
@@ -173,16 +179,6 @@ lemma galileanBoost_mul_ofIsometry_apply (v : Space d) (Q : Matrix.orthogonalGro
   · simp
   · simp [isometryOfOrthogonal_apply]
 
-/-- A Galilean transformation without a boost is a rotation or reflection of space followed by a
-translation of time and space. -/
-lemma galileanGroup_smul_eq_ofIsometry_add_of_velocity_eq_zero {g : GalileanGroup d}
-    (hg : g.velocity = 0) (p : TimeAndSpace d) :
-    g • p = ofIsometry (isometryOfOrthogonal g.rotation) p +
-      (g.timeTranslation, Space.basis.repr.symm g.spaceTranslation) := by
-  refine Prod.ext rfl ?_
-  ext i
-  simp [hg, isometryOfOrthogonal_apply]
-
 /-- The products of rotations and Galilean boosts are the transformations of determinant one
 which preserve time and the distances between simultaneous events. -/
 lemma mem_properGalileanSubgroup_iff :
@@ -207,5 +203,21 @@ lemma mem_properGalileanSubgroup_iff :
 lemma ofIsometry_mem_properGalileanSubgroup {R : Space d ≃ₗᵢ[ℝ] Space d}
     (hR : LinearMap.det R.toLinearMap = 1) : ofIsometry R ∈ properGalileanSubgroup d :=
   mem_properGalileanSubgroup_iff.2 ⟨IsGalilean.ofIsometry R, (det_ofIsometry_eq_one_iff R).2 hR⟩
+
+/-!
+
+## D. Galilean transformations without a boost
+
+-/
+
+/-- A Galilean transformation without a boost is a rotation or reflection of space followed by a
+translation of time and space. -/
+lemma _root_.GalileanGroup.smul_eq_ofIsometry_add_of_velocity_eq_zero {g : GalileanGroup d}
+    (hg : g.velocity = 0) (p : TimeAndSpace d) :
+    g • p = ofIsometry (isometryOfOrthogonal g.rotation) p +
+      (g.timeTranslation, Space.basis.repr.symm g.spaceTranslation) := by
+  refine Prod.ext rfl ?_
+  ext i
+  simp [hg, isometryOfOrthogonal_apply]
 
 end LinearFrameTransformation
